@@ -6,8 +6,7 @@
   --ceniza:#7C6756;     /* texto secundario */
   --oro:#B7862F;        /* acento dorado */
   --oro-claro:#E2C07A;
-  --brasa:#9A3B26;      /* botones */
-  --rojo:#B5322A;       /* acento puntual */
+  --fuego:#D9461A;      /* acento de fuego: botones, citas */
   --noche:#1C130E;      /* secciones oscuras */
   --serif:"Cormorant Garamond",Georgia,serif;
   --sans:"Questrial","Helvetica Neue",Arial,sans-serif;
@@ -37,7 +36,7 @@ section{padding:clamp(60px,8vw,104px) 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--sans);font-size:16px;letter-spacing:.03em;text-decoration:none;border-radius:999px;padding:15px 30px;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:scale(.98)}
-.btn-brasa{background:linear-gradient(180deg,#B5502F,#8A2F1C);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 26px rgba(138,47,28,.35)}
+.btn-fuego{background:linear-gradient(180deg,#F2772B,#CF3E16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 26px rgba(207,62,22,.38)}
 .btn-oro{background:linear-gradient(180deg,#D3A54F,#A9782A);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 26px rgba(169,120,42,.35)}
 .btn-linea{border-color:currentColor;background:transparent}
 .btn svg{width:20px;height:20px;flex:none}
@@ -60,7 +59,7 @@ section{padding:clamp(60px,8vw,104px) 0}
   .menu-btn{display:block}
   .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:var(--crema);padding:8px 20px 20px;box-shadow:0 20px 30px rgba(0,0,0,.12);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.25s}
   .menu a{display:block;color:var(--tierra);padding:14px 0;border-bottom:1px solid rgba(58,44,34,.1);font-size:17px}
-  .menu a[aria-current]{border-bottom:1px solid rgba(58,44,34,.1);color:var(--brasa)}
+  .menu a[aria-current]{border-bottom:1px solid rgba(58,44,34,.1);color:var(--fuego)}
   .cabecera.abierta{background:var(--crema)}
   .cabecera.abierta .logo .l-claro{display:none}.cabecera.abierta .logo .l-oscuro{display:block}
   .cabecera.abierta .menu-btn{color:var(--tierra)}
@@ -74,7 +73,7 @@ section{padding:clamp(60px,8vw,104px) 0}
 /* Tarjetas */
 .tarjetas{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:40px}
 .tarjeta{background:#FFF9F1;border:1px solid rgba(183,134,47,.25);border-radius:var(--radio);padding:28px 24px}
-.tarjeta .ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#F3DDB0,#E2C07A);color:var(--brasa);margin-bottom:18px}
+.tarjeta .ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#F3DDB0,#E2C07A);color:var(--fuego);margin-bottom:18px}
 .tarjeta .ico svg{width:24px;height:24px}
 .tarjeta p{font-size:16px}
 
@@ -95,7 +94,7 @@ section{padding:clamp(60px,8vw,104px) 0}
 
 /* Pendiente: contenido que falta (visible solo en borrador) */
 .pendiente{border:2px dashed var(--oro);border-radius:var(--radio);padding:22px 24px;background:rgba(226,192,122,.12);font-size:15px;color:var(--ceniza)}
-.pendiente b{color:var(--brasa);font-weight:400;display:block;margin-bottom:4px;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.pendiente b{color:var(--fuego);font-weight:400;display:block;margin-bottom:4px;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
 
 /* Pie */
 .pie{background:var(--noche);color:#CDB79B;padding:48px 0 110px;font-size:15px}
@@ -111,7 +110,7 @@ section{padding:clamp(60px,8vw,104px) 0}
 .barra-movil.visible{transform:none}
 .barra-movil .btn{flex:1;padding:14px 18px}
 .barra-movil .wa{flex:none;width:52px;padding:0;background:#25D366;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.25)}
-@media(min-width:900px){.barra-movil{left:auto;right:24px;bottom:24px}.barra-movil .btn-brasa{flex:none}}
+@media(min-width:900px){.barra-movil{left:auto;right:24px;bottom:24px}.barra-movil .btn-fuego{flex:none}}
 
 /* Aparición suave */
 @media (prefers-reduced-motion:no-preference){
@@ -160,14 +159,14 @@ section{padding:clamp(60px,8vw,104px) 0}
 .f-profe .foto-fundida{aspect-ratio:2/3;max-width:420px;width:100%;margin:0 auto}
 .f-profe .foto-fundida img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;
   /* la foto se disuelve en el fondo, como en la tarjeta «Tu profesora» */
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 5%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),radial-gradient(ellipse at 50% 50%,#000 60%,transparent 100%);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 5%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),radial-gradient(ellipse at 50% 50%,#000 60%,transparent 100%);mask-composite:intersect}
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),radial-gradient(ellipse at 50% 50%,#000 60%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),radial-gradient(ellipse at 50% 50%,#000 60%,transparent 100%);mask-composite:intersect}
 @media(min-width:880px){
   .f-profe .foto-fundida{max-width:none;margin:0 -60px 0 0;position:relative;z-index:0}
-  .f-profe .foto-fundida img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 84%,transparent 100%),linear-gradient(180deg,transparent 0,#000 5%,#000 88%,transparent 100%),radial-gradient(ellipse at 50% 50%,#000 60%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 84%,transparent 100%),linear-gradient(180deg,transparent 0,#000 5%,#000 88%,transparent 100%),radial-gradient(ellipse at 50% 50%,#000 60%,transparent 100%)}
+  .f-profe .foto-fundida img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 84%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%),radial-gradient(ellipse at 50% 50%,#000 60%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 84%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%),radial-gradient(ellipse at 50% 50%,#000 60%,transparent 100%)}
   .f-profe>div:last-child{position:relative;z-index:1}
 }
-.f-profe .cita{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,28px);line-height:1.35;margin-top:26px;color:var(--brasa)}
+.f-profe .cita{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,28px);line-height:1.35;margin-top:26px;color:var(--fuego)}
 .f-profe .datos{list-style:none;display:grid;gap:10px;margin-top:22px}
 .f-profe .datos li::before{content:"✦";color:var(--oro);margin-right:10px}
 @media(min-width:880px){.f-profe{grid-template-columns:4fr 6fr;gap:80px}}
@@ -187,7 +186,7 @@ section{padding:clamp(60px,8vw,104px) 0}
 @media(min-width:760px){.presencial{grid-template-columns:1fr 1fr}}
 .presencial .plan .lista{list-style:none;display:grid;gap:8px;margin:18px 0 26px;flex:1}
 .presencial .plan .lista li::before{content:"✦";color:var(--oro);margin-right:10px}
-.presencial .nota{font-size:14px;margin-top:-14px;margin-bottom:22px}
+.presencial .nota{font-size:14px;margin-top:10px;margin-bottom:4px}
 .fechas{display:grid;gap:10px;margin:18px 0 26px;flex:1}
 .fechas div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(58,44,34,.12);padding-bottom:10px}
 .fechas b{font-weight:400;font-family:var(--serif);font-size:22px}
