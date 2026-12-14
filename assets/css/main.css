@@ -72,8 +72,14 @@ section{padding:clamp(60px,8vw,104px) 0}
 
 /* Tarjetas */
 .tarjetas{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:40px}
-.tarjeta{background:#FFF9F1;border:1px solid rgba(183,134,47,.25);border-radius:var(--radio);padding:28px 24px}
-.tarjeta .ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#F3DDB0,#E2C07A);color:var(--fuego);margin-bottom:18px}
+.tarjeta{background:#FFF9F1;border:1.5px solid #E8622A;border-radius:var(--radio);padding:28px 24px;
+  box-shadow:0 1px 2px rgba(58,44,34,.06),0 10px 24px -6px rgba(58,44,34,.14),0 22px 44px -18px rgba(207,62,22,.22);
+  transition:transform .25s ease,box-shadow .25s ease}
+.tarjeta:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(58,44,34,.08),0 16px 32px -8px rgba(58,44,34,.18),0 28px 52px -18px rgba(207,62,22,.3)}
+.tarjeta .ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--fuego);margin-bottom:18px;
+  background:radial-gradient(circle at 35% 30%,#FBEFD3 0,#EDD39A 45%,#D9B266 100%);
+  border:1.5px solid #E8622A;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.75),inset 0 -3px 6px rgba(150,100,30,.28),0 4px 10px rgba(207,62,22,.25)}
 .tarjeta .ico svg{width:24px;height:24px}
 .tarjeta p{font-size:16px}
 
@@ -90,7 +96,7 @@ section{padding:clamp(60px,8vw,104px) 0}
 /* Bloques oscuros */
 .oscuro{background:var(--noche);color:#F4E6D2}
 .oscuro .muted,.oscuro .lead{color:#CDB79B}
-.oscuro .tarjeta{background:rgba(255,255,255,.04);border-color:rgba(226,192,122,.25)}
+.oscuro .tarjeta{background:rgba(255,255,255,.04);box-shadow:0 14px 34px -12px rgba(0,0,0,.55)}
 
 /* Pendiente: contenido que falta (visible solo en borrador) */
 .pendiente{border:2px dashed var(--oro);border-radius:var(--radio);padding:22px 24px;background:rgba(226,192,122,.12);font-size:15px;color:var(--ceniza)}
