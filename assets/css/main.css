@@ -183,7 +183,7 @@ section{padding:clamp(60px,8vw,104px) 0}
 .plan{background:#FFF9F1;border:1px solid rgba(183,134,47,.3);border-radius:24px;padding:34px 30px;display:flex;flex-direction:column}
 .plan.vip{background:var(--noche);color:#F4E6D2;border-color:rgba(226,192,122,.45)}
 .plan .nombre{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro)}
-.plan .precio{font-family:var(--serif);font-size:clamp(48px,6vw,64px);line-height:1;margin:14px 0 4px}
+.plan .precio{font-family:var(--serif);font-variant-numeric:lining-nums;font-size:clamp(48px,6vw,64px);line-height:1;margin:14px 0 4px}
 .plan .precio small{font-size:.35em;letter-spacing:.1em;margin-left:6px}
 .plan .pendiente{margin:22px 0 26px;flex:1}
 .plan.vip .pendiente{color:#CDB79B}
