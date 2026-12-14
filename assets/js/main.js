@@ -1,0 +1,64 @@
+/* Academia SHANI — scripts comunes */
+
+/* ===== Configuración ===== */
+const PIXEL_ID = "4499703800272918";   // el mismo pixel que el sitio del retiro
+const WA_NUMERO = "525591913244";
+/* ========================= */
+
+/* Meta Pixel: sólo en el dominio definitivo (no en el borrador ni en GitHub Pages) */
+const DOMINIOS_PIXEL = [];   // p. ej. ["shaniofficial.com", "www.shaniofficial.com"]
+if (PIXEL_ID && DOMINIOS_PIXEL.includes(location.hostname)) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+  (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL_ID);
+  fbq('track', 'PageView');
+  const vc = document.body.dataset.contenido;
+  if (vc) fbq('track', 'ViewContent', {content_name: vc});
+}
+function evento(nombre, datos){
+  if (window.fbq) fbq('track', nombre, datos || {});
+}
+
+/* Enlaces de WhatsApp con mensaje: <a data-wa-texto="..."> */
+document.querySelectorAll('[data-wa-texto]').forEach(a => {
+  a.href = `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(a.dataset.waTexto)}`;
+  a.target = '_blank'; a.rel = 'noopener';
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (!a) return;
+  if (a.href.includes('wa.me')) evento('Contact');
+  if (a.dataset.pago) evento('InitiateCheckout', {content_name: a.dataset.pago});
+});
+
+/* Cabecera: sólida al bajar; menú móvil */
+const cab = document.querySelector('.cabecera');
+const onScroll = () => cab.classList.toggle('solida', scrollY > 40);
+onScroll(); addEventListener('scroll', onScroll, {passive: true});
+const mb = document.querySelector('.menu-btn');
+mb.addEventListener('click', () => {
+  const abierto = cab.classList.toggle('abierta');
+  mb.setAttribute('aria-expanded', abierto);
+});
+document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => {
+  cab.classList.remove('abierta'); mb.setAttribute('aria-expanded', false);
+}));
+
+/* Barra inferior: aparece después del primer pantallazo */
+const barra = document.querySelector('.barra-movil');
+if (barra) {
+  const destino = document.querySelector(barra.dataset.ocultarEn || '#tarifas');
+  let enDestino = false;
+  const actualizar = () => barra.classList.toggle('visible', scrollY > innerHeight * .8 && !enDestino);
+  if (destino) new IntersectionObserver(([e]) => { enDestino = e.isIntersecting; actualizar(); }).observe(destino);
+  addEventListener('scroll', actualizar, {passive: true});
+}
+
+/* Aparición suave de bloques */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('vista'); io.unobserve(e.target); }
+}), {rootMargin: '0px 0px -10% 0px'});
+document.querySelectorAll('.aparece').forEach(el => io.observe(el));
