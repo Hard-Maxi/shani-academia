@@ -1,5 +1,6 @@
 /* Academia SHANI — estilos comunes del sitio principal */
 :root{
+  --ig-texto:linear-gradient(45deg,#A8350A 0%,#9C1048 45%,#5A1480 75%,#26338A 100%);
   --ig:linear-gradient(45deg,#FEDA75 0%,#FA7E1E 25%,#D62976 50%,#962FBF 75%,#4F5BD5 100%);
   --crema:#F7EEE2;      /* fondo */
   --arena:#EEDFCB;      /* fondo alterno */
@@ -43,7 +44,7 @@ section{padding:clamp(60px,8vw,104px) 0}
 .btn-insta{position:relative;background:rgba(255,246,236,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-color:transparent;isolation:isolate;font-weight:600}
 .btn-insta::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:var(--ig);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
-.btn-insta span{background:var(--ig);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn-insta span{background:var(--ig-texto);-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn-insta svg{width:20px;height:20px;flex:none}
 .btn-insta:hover{background:rgba(255,246,236,.26)}
 .btn svg{width:20px;height:20px;flex:none}
