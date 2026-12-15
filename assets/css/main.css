@@ -119,6 +119,7 @@ section{padding:clamp(60px,8vw,104px) 0}
 .pie a{transition:color .2s ease}
 .pie a:hover{color:#fff}
 .pie a[href*="wa.me"]:hover{color:#25D366}
+.pie a[href*="instagram.com"]:hover{background:var(--ig);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(min-width:900px){.pie{padding-bottom:48px}}
 
 /* Barra fija inferior (móvil) */
