@@ -62,3 +62,21 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('vista'); io.unobserve(e.target); }
 }), {rootMargin: '0px 0px -10% 0px'});
 document.querySelectorAll('.aparece').forEach(el => io.observe(el));
+
+/* Selector de plan: un solo botón para varios planes */
+document.querySelectorAll('[data-selector-plan]').forEach(sel => {
+  const boton = sel.parentElement.querySelector('[data-plan-boton]');
+  const aplicar = () => {
+    const r = sel.querySelector('input:checked');
+    if (!r || !boton) return;
+    boton.href = r.dataset.href || '#';
+    boton.dataset.pago = r.dataset.pago || '';
+  };
+  sel.addEventListener('change', aplicar); aplicar();
+});
+
+/* Enlaces todavía sin destino: no saltar arriba */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="#"]');
+  if (a) e.preventDefault();
+});
