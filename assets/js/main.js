@@ -93,3 +93,11 @@ document.querySelectorAll('.foto-selector').forEach(sel => {
     marco.style.aspectRatio = b.dataset.ar;
   });
 });
+
+/* Video final: vertical en móvil, versión ancha (con bordes difuminados) en pantallas horizontales */
+document.querySelectorAll('video.final-video').forEach(v => {
+  const ancho = matchMedia('(min-aspect-ratio: 1/1)').matches;
+  v.poster = ancho ? v.dataset.posterAncho : v.dataset.posterVertical;
+  v.src = ancho ? v.dataset.ancho : v.dataset.vertical;
+  v.play().catch(() => {});
+});
