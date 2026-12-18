@@ -377,3 +377,5 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 .formato-precio .precio{font-size:clamp(44px,5.2vw,58px)}
 .programa li::before{font-family:var(--cifras);font-weight:400;font-size:24px;top:2px}
 .reserva{font-family:var(--cifras);font-size:18px}
+/* Даты групп — Merriweather, как цены */
+.fechas span{font-family:var(--cifras);font-size:14px;letter-spacing:.01em}
