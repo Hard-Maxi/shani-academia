@@ -94,10 +94,12 @@ document.querySelectorAll('.foto-selector').forEach(sel => {
   });
 });
 
-/* Video final: vertical en móvil, versión ancha (con bordes difuminados) en pantallas horizontales */
+/* Video final: se carga solo cuando el bloque se acerca a la pantalla (no pesa en la carga inicial).
+   Vertical en móvil, versión ancha (bordes difuminados) en pantallas horizontales. */
 document.querySelectorAll('video.final-video').forEach(v => {
   const ancho = matchMedia('(min-aspect-ratio: 1/1)').matches;
-  v.poster = ancho ? v.dataset.posterAncho : v.dataset.posterVertical;
-  v.src = ancho ? v.dataset.ancho : v.dataset.vertical;
-  v.play().catch(() => {});
+  const cargar = () => { v.poster = ancho ? v.dataset.posterAncho : v.dataset.posterVertical; v.src = ancho ? v.dataset.ancho : v.dataset.vertical; v.play().catch(() => {}); };
+  if (!('IntersectionObserver' in window)) return cargar();
+  const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ob.disconnect(); cargar(); } }, {rootMargin: '600px 0px'});
+  ob.observe(v);
 });
