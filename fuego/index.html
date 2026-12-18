@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Merriweather:wght@300;400&family=Questrial&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="../assets/img/fuego-hero.webp">
-<link rel="stylesheet" href="../assets/css/main.css?v=20">
+<link rel="stylesheet" href="../assets/css/main.css?v=23">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -30,7 +30,8 @@
     {"@type":"Offer","name":"Formación online · Plan Basic","price":"799","priceCurrency":"USD","category":"Paid"},
     {"@type":"Offer","name":"Formación online · Plan Premium","price":"1099","priceCurrency":"USD","category":"Paid"},
     {"@type":"Offer","name":"Formación presencial individual","price":"3500","priceCurrency":"USD","category":"Paid"},
-    {"@type":"Offer","name":"Formación presencial grupal 2027","price":"1200","priceCurrency":"USD","category":"Paid"}
+    {"@type":"Offer","name":"Formación presencial grupal 2027","price":"1200","priceCurrency":"USD","category":"Paid"},
+    {"@type":"Offer","name":"Imperial Fire Mastery · mentoría privada","price":"10000","priceCurrency":"USD","category":"Paid"}
   ]
 }
 </script>
@@ -97,7 +98,16 @@
 <!-- Bloque 2. Qué es -->
 <section>
   <div class="wrap f-que">
-    <div class="foto aparece"><img src="../assets/img/fuego.webp" alt="Ksenia Nazarko realizando la Ceremonia Imperial del Fuego" width="1200" height="1600" loading="lazy"></div>
+    <div class="foto-col aparece">
+      <!-- Temporal: 3 fotos para que Ksenia elija. Al decidir, dejar solo la elegida y quitar el selector. -->
+      <div class="foto-selector" role="group" aria-label="Elegir foto">
+        <button type="button" aria-pressed="true" data-foto="../assets/img/fuego-foto-1.webp" data-ar="1/1" data-w="1400" data-h="1400" data-alt="Alumnos certificados de la Ceremonia Imperial del Fuego">Foto 1</button>
+        <button type="button" aria-pressed="false" data-foto="../assets/img/fuego-foto-2.webp" data-ar="1200/1738" data-w="1200" data-h="1738" data-alt="Ceremonia Imperial del Fuego sobre la camilla">Foto 2</button>
+        <button type="button" aria-pressed="false" data-foto="../assets/img/fuego-foto-3.webp" data-ar="3/4" data-w="1200" data-h="1600" data-alt="Ceremonia Imperial del Fuego grupal">Foto 3</button>
+      </div>
+      <div class="foto" style="aspect-ratio:1/1"><img src="../assets/img/fuego-foto-1.webp" alt="Alumnos certificados de la Ceremonia Imperial del Fuego" width="1400" height="1400" loading="lazy"></div>
+      <div class="pendiente"><b>Выбор фото</b>Временный переключатель: Ксюша выбирает одно из 3 фото, остальные уберём.</div>
+    </div>
     <div class="aparece">
       <h2>¿Qué es la Ceremonia Imperial del Fuego?</h2>
       <p>El masaje de fuego es un procedimiento ancestral que va más allá de la recuperación física, abarcando la sanación espiritual y emocional. Originario del Tíbet hace miles de años, este método curativo fue adoptado por los monjes Shaolin y posteriormente se extendió por toda China como "Masaje Imperial con Fuego".</p>
@@ -135,14 +145,13 @@
       <div class="nivel">
         <h3>A nivel mental</h3>
         <ul class="llamas">
-          <li>aumenta la sensibilidad y calma la mente</li>
-          <li>restaura la energía vital</li>
-          <li>equilibra los chakras</li>
-          <li>puede sanar cualquier consulta</li>
-          <li>ayuda a desbloquear la intuición</li>
-          <li>y terapia para el alma</li>
-          <li>restaura la psique</li>
+          <li>aumentar la sensibilidad y calmar la mente</li>
+          <li>restaurar la energía vital</li>
+          <li>equilibrar los chakras</li>
+          <li>ayudar a desbloquear la intuición</li>
+          <li>restaurar la psique</li>
           <li>equilibrar los campos energéticos humanos</li>
+          <li>trabajar con una intención</li>
         </ul>
       </div>
       <div class="nivel">
@@ -206,7 +215,7 @@
     <h2 class="centro">Programa de la formación</h2>
     <ul class="programa">
       <li>Fundamentos y origen de la técnica</li>
-      <li>Algoritmos para dirigir sesiones efectivas: método  Imperial masaje de fuego (sesiones grupales y individuales)</li>
+      <li>Algoritmos para dirigir sesiones efectivas: método  Imperial masaje de fuego (sesiones grupales e individuales)</li>
       <li>Seguridad y preparación</li>
       <li>Interpretación de señales corporales.</li>
       <li>Métodos para liberar bloqueos.</li>
@@ -214,7 +223,7 @@
       <li>Trabajo con traumas y emociones a través del cuerpo.</li>
       <li>Construcción de relaciones de confianza y a largo plazo.</li>
       <li>Técnicas de empatía y retención de clientes.</li>
-      <li>Estrategias para aumentar tus ingresos y promocionarte.</li>
+      <li>Estrategias para aumentar tus ingresos y marketing.</li>
       <li>Diseño y realización de eventos o prácticas propias.</li>
     </ul>
   </div>
@@ -252,6 +261,39 @@
   <div class="wrap">
     <h2 class="centro">Tres caminos para dominar la Ceremonia Imperial del Fuego</h2>
 
+    <!-- Presencial grupal -->
+    <article class="formato f-grupal aparece">
+      <div class="formato-intro">
+        <span class="antetitulo">Formación presencial grupal</span>
+        <h3>Grupal en 2027 – Cupos limitados</h3>
+        <div class="fechas">
+          <div><b>Bogota, Colombia</b><span>13-14 de marzo</span></div>
+          <div><b>Lima, Peru</b><span>20-21 de marzo</span></div>
+          <div><b>Panama City, Panama</b><span>24-25 de abril</span></div>
+          <div><b>Buenos Aires, Argentina</b><span>20-21 de noviembre</span></div>
+        </div>
+        <div class="pendiente"><b>Возможно, добавятся даты</b>Ксюша пришлёт, если появятся новые города.</div>
+        <details class="acordeon">
+          <summary>¿Qué incluye?</summary>
+          <div class="ac-cuerpo">
+            <ul class="checks">
+              <li>Duración: 2 días (horarios 10am – 7pm).</li>
+              <li>Todos los materiales incluidos.</li>
+              <li>Acompañamiento directo durante toda la formación.</li>
+              <li>Teoría.</li>
+              <li>Práctica: autoaplicación, con modelos (cuerpo completo).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+      <div class="formato-precio">
+        <span class="nombre">Inversión</span>
+        <div class="precio">1&#8239;200<small>USD</small></div>
+        <p class="reserva">Reservar cupo – 200 USD</p>
+        <p class="nota">Para unirte al grupo: completa el formulario, paga la reserva de tu cupo, y en 24 horas nuestro equipo te añadirá al chat del grupo y enviará detalles adicionales</p>
+        <a class="btn btn-fuego" href="https://docs.google.com/forms/d/e/1FAIpQLSexogLxTvl0J9_0RBoujMXplGQw5KvFdf88F-0rOTj20KCdyg/viewform" target="_blank" rel="noopener" data-pago="Fuego Grupal reserva">Reservar</a>
+      </div>
+    </article>
     <!-- Online -->
     <article class="formato f-online aparece" id="tarifas">
       <div class="formato-intro">
@@ -321,6 +363,7 @@
               <li>Práctica guiada y correcciones individuales.</li>
               <li>Aprendizaje de la estructura completa de la sesión.</li>
               <li>Evaluación práctica según los requisitos del curso.</li>
+              <li>Duración: 3-4 días (horario personalizado e individual).</li>
             </ul>
           </div>
         </details>
@@ -328,36 +371,98 @@
       <div class="formato-precio">
         <span class="nombre">Inversión</span>
         <div class="precio">3&#8239;500<small>USD</small></div>
-        <p class="nota">Para solicitar formación individual: Rellena el formulario y nuestro equipo se pondrá en contacto contigo en un plazo de 48 horas para concertar una reunión preliminar</p>
-        <a class="btn btn-oro" href="#" data-enlace-pendiente="Formulario individual">Solicitar</a>
-        <div class="pendiente"><b>Ждём ссылку</b>Google-анкета для индивидуального обучения.</div>
+        <p class="nota">Para solicitar formación individual: Rellena el formulario y nuestro equipo se pondrá en contacto contigo en un plazo de 48 horas para cita previa</p>
+        <a class="btn btn-oro" href="https://docs.google.com/forms/d/e/1FAIpQLSe8w3iDpdVMx99LxwKYWpD9NIbNmBOkb_7R7qtY3L9xJD7_7Q/viewform" target="_blank" rel="noopener" data-pago="Fuego Individual solicitud">Solicitar</a>
       </div>
     </article>
 
-    <!-- Presencial grupal -->
-    <article class="formato f-grupal aparece">
+    <!-- VIP: Imperial Fire Mastery -->
+    <article class="formato f-vip aparece">
       <div class="formato-intro">
-        <span class="antetitulo">Formación presencial grupal</span>
-        <h3>Grupal en 2027 – Cupos limitados</h3>
-        <div class="fechas">
-          <div><b>Bogota, Colombia</b><span>13-14 de marzo</span></div>
-          <div><b>Lima, Peru</b><span>20-21 de marzo</span></div>
-          <div><b>Panama City, Panama</b><span>24-25 de abril</span></div>
-          <div><b>Buenos Aires, Argentina</b><span>20-21 de noviembre</span></div>
+        <span class="antetitulo">Nuevo · Programa privado de mentoría</span>
+        <h3>Imperial Fire Mastery</h3>
+        <p>Es un programa privado de mentoría creado por Ksenia Nazarko, Maestra Internacional del Fuego y fundadora de Academia Internacional Holística SHANI.</p>
+        <details class="acordeon">
+          <summary>Leer más</summary>
+          <div class="ac-cuerpo">
+            <p>Un programa diseñado para un número muy limitado de participantes que desean ir mucho más allá de aprender una técnica.</p>
+            <p>Aquí no solamente aprenderás a realizar la Ceremonia Imperial del Fuego.</p>
+            <p>Trabajarás directamente con Ksenia, conocerás el funcionamiento de proyectos internacionales, desarrollarás tu identidad como maestro y construirás las bases de tu propio posicionamiento profesional y comercial.</p>
+          </div>
+        </details>
+        <h4 class="vip-sub">Una experiencia. Siete dimensiones de desarrollo.</h4>
+        <div class="vip-dimensiones">
+          <details class="acordeon">
+            <summary>01. Master Training</summary>
+            <div class="ac-cuerpo"><p>Formación completa en Ceremonia Imperial del Fuego. Acceso a la metodología, protocolos, fundamentos, práctica y evaluación individual.</p></div>
+          </details>
+          <details class="acordeon">
+            <summary>02. Private Fire Experiences</summary>
+            <div class="ac-cuerpo"><p>Tres ceremonias personales realizadas por Ksenia Nazarko para experimentar directamente la metodología desde la perspectiva del cliente.</p></div>
+          </details>
+          <details class="acordeon">
+            <summary>03. International Projects</summary>
+            <div class="ac-cuerpo"><p>Participación como asistente en tres proyectos internacionales de Academia SHANI durante 1 año: retiros, formaciones o eventos profesionales. Una oportunidad de conocer desde dentro el funcionamiento de una experiencia internacional.</p></div>
+          </details>
+          <details class="acordeon">
+            <summary>04. Personal Brand Development</summary>
+            <div class="ac-cuerpo"><p>Desarrollo de tu identidad profesional como Maestro del Fuego: posicionamiento, diferenciación, propuesta de valor y construcción de marca personal.</p></div>
+          </details>
+          <details class="acordeon">
+            <summary>05. Marketing &amp; Sales Mastery</summary>
+            <div class="ac-cuerpo"><p>Un mes de trabajo individual para desarrollar tu estrategia de marketing, contenido, redes sociales, comunicación comercial y sistema de ventas.</p></div>
+          </details>
+          <details class="acordeon">
+            <summary>06. Business Creation</summary>
+            <div class="ac-cuerpo"><p>Construcción de tu modelo de negocio: servicios, precios, clientes, rentabilidad, experiencia premium y estrategia de crecimiento.</p></div>
+          </details>
+          <details class="acordeon">
+            <summary>07. Private Mentorship with Ksenia</summary>
+            <div class="ac-cuerpo"><p>Seis encuentros estratégicos individuales, seguimiento de tu evolución, revisión de tus avances y una hoja de ruta profesional para los siguientes seis meses.</p></div>
+          </details>
         </div>
-        <div class="pendiente"><b>Возможно, добавятся даты</b>Ксюша пришлёт, если появятся новые города.</div>
-        <ul class="datos-grupo">
-          <li>Solo 10 cupos en grupo</li>
-          <li>Horarios 10am – 7pm</li>
-        </ul>
+        <details class="acordeon">
+          <summary>Tu resultado</summary>
+          <div class="ac-cuerpo">
+            <p>Al finalizar el programa tendrás:</p>
+            <ul class="checks">
+              <li>Una formación especializada en Ceremonia Imperial del Fuego.</li>
+              <li>Experiencia de aprendizaje y práctica supervisada.</li>
+              <li>Una visión profesional del trabajo dentro de proyectos internacionales.</li>
+              <li>Una estrategia de marca personal.</li>
+              <li>Una estructura inicial de negocio y comercialización.</li>
+              <li>Una propuesta de servicio premium.</li>
+              <li>Un plan de desarrollo profesional a largo plazo.</li>
+              <li>Una relación directa con la comunidad profesional SHANI.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="acordeon">
+          <summary>¿Para quién es este programa?</summary>
+          <div class="ac-cuerpo">
+            <p>Para personas que no buscan simplemente otro certificado.</p>
+            <p>Para profesionales que desean construir una especialidad diferente, desarrollar su propio negocio y posicionarse en el mercado del bienestar con una propuesta de alto valor.</p>
+            <p>Para quienes están dispuestos a invertir en conocimiento, experiencia, acompañamiento y desarrollo profesional.</p>
+          </div>
+        </details>
+        <details class="acordeon">
+          <summary>Una mentoría que no está diseñada para todos</summary>
+          <div class="ac-cuerpo">
+            <p>La participación se realiza mediante solicitud y entrevista personal con Ksenia Nazarko.</p>
+            <p>El programa está limitado a un número reducido de participantes (2-4 personas por año) para garantizar la atención individual y la calidad de la experiencia.</p>
+          </div>
+        </details>
       </div>
       <div class="formato-precio">
         <span class="nombre">Inversión</span>
-        <div class="precio">1&#8239;200<small>USD</small></div>
-        <p class="reserva">Reservar cupo – 200 USD</p>
-        <p class="nota">Para unirte al grupo: completa el formulario, paga la reserva de tu lugar, y en 24 horas nuestro equipo te añadirá al chat del grupo y enviará detalles adicionales</p>
-        <a class="btn btn-fuego" href="#" data-enlace-pendiente="Formulario grupal con pago">Reservar</a>
-        <div class="pendiente"><b>Ждём ссылку</b>Анкета с оплатой брони.</div>
+        <div class="precio">10&#8239;000<small>USD</small></div>
+        <dl class="vip-datos">
+          <div><dt>Duración</dt><dd>1,5 meses</dd></div>
+          <div><dt>Modalidad</dt><dd>Programa privado con formación presencial, experiencias prácticas y acompañamiento online.</dd></div>
+        </dl>
+        <p class="vip-lema">Tu camino como maestro comienza aquí.</p>
+        <a class="btn btn-oro" href="#" data-enlace-pendiente="Formulario VIP">Solicitar</a>
+        <div class="pendiente"><b>Ждём ссылку</b>Анкета или запись на собеседование для VIP-программы.</div>
       </div>
     </article>
   </div>
@@ -457,7 +562,7 @@
 
 <!-- Bloque 12. Final -->
 <section class="f-final">
-  <img src="../assets/img/fuego-loto-fondo.webp" alt="" width="1024" height="990" loading="lazy">
+  <video class="final-video" autoplay muted loop playsinline preload="metadata" poster="../assets/video/fuego-final-poster.webp" aria-hidden="true"><source src="../assets/video/fuego-final.mp4" type="video/mp4"></video>
   <div class="wrap">
     <img class="final-logo" src="../assets/img/fuego-logo.webp" alt="SHANI Academy" width="744" height="177" loading="lazy">
     <span class="antetitulo">Tu próximo nivel profesional</span>
@@ -470,7 +575,7 @@
       <a class="btn btn-oro" href="#" data-enlace-pendiente="Formulario final">Quiero formarme</a>
       <a class="btn btn-insta" href="https://instagram.com/ksu.shani" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="url(#ig-grad)" stroke-width="1.8" aria-hidden="true"><defs><linearGradient id="ig-grad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFE29A"/><stop offset=".25" stop-color="#FF9C55"/><stop offset=".5" stop-color="#F25C9C"/><stop offset=".75" stop-color="#C07BE8"/><stop offset="1" stop-color="#8C97F5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="url(#ig-grad)" stroke="none"/></svg><span>@ksu.shani</span></a>
     </div>
-    <div class="pendiente final-pendiente"><b>Ждём ссылку и видео</b>Анкета для кнопки «Quiero formarme». Вместо картинки будет короткое видео огня на 3–5 секунд, как кораблик на сайте ретрита.</div>
+    <div class="pendiente final-pendiente"><b>Ждём ссылку</b>Анкета для кнопки «Quiero formarme».</div>
   </div>
 </section>
 
@@ -479,14 +584,21 @@
 <footer class="pie">
   <div class="wrap">
     <img src="../assets/img/logo-texto-blanco.webp" alt="SHANI Academia Holística" width="700" height="324" loading="lazy">
+    <nav class="redes" aria-label="Redes sociales">
+      <a class="r-fb" href="https://www.facebook.com/share/1CNPpRUTDN/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a>
+      <a class="r-ig" href="https://www.instagram.com/ksu.shani" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a>
+      <a class="r-yt" href="https://youtube.com/@ksu.shani_academia" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2 26 26 0 002 12a26 26 0 00.4 4.8 2.5 2.5 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8A26 26 0 0022 12a26 26 0 00-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+      <a class="r-wa" href="https://wa.me/message/H4DV3MRCARXTG1" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.22-3.74.99 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 00-3.48-8.41Z"/></svg></a>
+    </nav>
+  </div>
+  <div class="wrap pie-legal">
     <nav>
-      <a href="#" data-wa-texto="Hola, tengo una pregunta.">WhatsApp +52 55 9191 3244</a>
-      <a href="https://instagram.com/ksu.shani" target="_blank" rel="noopener">Instagram</a>
-      <a href="../politica.html">Política de privacidad</a>
+      <a href="#" data-enlace-pendiente="Oferta pública">Oferta pública</a>
+      <a href="#" data-enlace-pendiente="Política de privacidad">Política de privacidad</a>
     </nav>
     <span>© 2026 Academia Internacional Holística SHANI</span>
   </div>
-  <div class="wrap"><div class="pendiente pie-pendiente"><b>Ждём контакты</b>Ксюша пришлёт ссылки на каждый контакт.</div></div>
+  <div class="wrap"><div class="pendiente pie-pendiente"><b>Ждём документы</b>Ксюша пришлёт публичную оферту и политику конфиденциальности, сюда поставим ссылки.</div></div>
 </footer>
 
 <div class="barra-movil" data-ocultar-en="#formatos">
@@ -496,6 +608,6 @@
   </a>
 </div>
 
-<script src="../assets/js/main.js?v=4" defer></script>
+<script src="../assets/js/main.js?v=5" defer></script>
 </body>
 </html>

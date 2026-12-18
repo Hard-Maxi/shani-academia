@@ -379,3 +379,37 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 .reserva{font-family:var(--cifras);font-size:18px}
 /* Даты групп — Merriweather, как цены */
 .fechas span{font-family:var(--cifras);font-size:14px;letter-spacing:.01em}
+
+/* VIP: Imperial Fire Mastery */
+.f-vip{color:#F4E6D2;background:radial-gradient(ellipse 60% 70% at 0% 0%,rgba(219,178,91,.18),transparent 60%),radial-gradient(ellipse 70% 80% at 100% 100%,rgba(175,91,23,.28),transparent 60%),linear-gradient(160deg,#1a0c05,#0c0502);border:1px solid rgba(219,178,91,.55);box-shadow:0 0 0 1px rgba(219,178,91,.12) inset,0 30px 60px -30px rgba(20,8,2,.7)}
+.f-vip .antetitulo,.f-vip .formato-precio .nombre{color:var(--m-oro-claro)}
+.f-vip h3{color:var(--m-oro-claro);letter-spacing:.02em}
+.f-vip .acordeon{border-color:rgba(219,178,91,.22)}
+.f-vip .pendiente{background:rgba(219,178,91,.08);color:#D8C2A2}
+.f-vip .checks li::before{background-color:var(--m-oro)}
+.vip-sub{font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--m-oro-claro);margin:30px 0 4px}
+.vip-dimensiones .acordeon summary{font-size:clamp(19px,2vw,22px)}
+.vip-dimensiones{margin-bottom:18px}
+.vip-datos{display:grid;gap:12px;margin:6px 0 4px}
+.vip-datos dt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--m-oro-claro);margin-bottom:2px}
+.vip-datos dd{margin:0;font-size:15px}
+.vip-lema{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,26px);color:var(--m-oro-claro);line-height:1.3}
+
+/* Bloque 2: selector temporal de foto (para que Ksenia elija) */
+.foto-selector{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.foto-selector button{font:inherit;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid rgba(175,91,23,.45);background:transparent;color:var(--tierra);cursor:pointer}
+.foto-selector button[aria-pressed="true"]{background:var(--m-ascua);border-color:var(--m-ascua);color:#fff}
+.foto-col .pendiente{margin-top:14px;font-size:14px;padding:14px 16px;max-width:440px}
+/* Final: video corto de fuego como fondo */
+.f-final>.final-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:.7}
+.f-final::after{background:radial-gradient(ellipse at 50% 45%,rgba(20,10,5,.62),rgba(20,10,5,.35) 70%)}
+/* Pie: iconos de redes y enlaces legales */
+.pie .redes{display:flex;gap:14px}
+.pie .redes a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(205,183,155,.35);color:#CDB79B;transition:color .2s,border-color .2s,background .2s}
+.pie .redes svg{width:20px;height:20px}
+.pie .redes a:hover{background:rgba(255,255,255,.06)}
+.pie .redes .r-fb:hover{color:#1877F2;border-color:#1877F2}
+.pie .redes .r-ig:hover{color:#F25C9C;border-color:#F25C9C}
+.pie .redes .r-yt:hover{color:#FF0033;border-color:#FF0033}
+.pie .redes .r-wa:hover{color:#25D366;border-color:#25D366}
+.pie .pie-legal{margin-top:26px;padding-top:22px;border-top:1px solid rgba(205,183,155,.18);font-size:14px}
