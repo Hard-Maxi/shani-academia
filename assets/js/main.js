@@ -80,16 +80,3 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href="#"]');
   if (a) e.preventDefault();
 });
-
-/* Temporal: selector de foto en el bloque 2 */
-document.querySelectorAll('.foto-selector').forEach(sel => {
-  const marco = sel.parentElement.querySelector('.foto');
-  const img = marco.querySelector('img');
-  sel.addEventListener('click', e => {
-    const b = e.target.closest('button[data-foto]');
-    if (!b) return;
-    sel.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    img.src = b.dataset.foto; img.alt = b.dataset.alt; img.width = b.dataset.w; img.height = b.dataset.h;
-    marco.style.aspectRatio = b.dataset.ar;
-  });
-});
