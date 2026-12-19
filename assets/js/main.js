@@ -122,3 +122,12 @@ document.querySelectorAll('.pie .redes').forEach(redes => {
     if (visible && !timer) ola();
   }).observe(redes);
 });
+
+// Растянутый заголовок: резервируем сверху место, которое он занимает после растяжения
+(() => {
+  const h = document.querySelector('.f-hero h1'), sp = h && h.querySelector('.estirado');
+  if (!sp) return;
+  const fix = () => { h.style.paddingTop = sp.offsetHeight + 'px'; };
+  fix(); addEventListener('resize', fix); addEventListener('load', fix);
+  if (document.fonts) document.fonts.ready.then(fix);
+})();
