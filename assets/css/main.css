@@ -413,3 +413,8 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 .pie .redes .r-yt:hover{color:#FF0033;border-color:#FF0033}
 .pie .redes .r-wa:hover{color:#25D366;border-color:#25D366}
 .pie .pie-legal{margin-top:26px;padding-top:22px;border-top:1px solid rgba(205,183,155,.18);font-size:14px}
+/* Карточки: значок слева, заголовок справа по центру значка, текст во всю ширину */
+.cubo{display:grid;grid-template-columns:52px 1fr;column-gap:18px;align-items:center}
+.cubo .ico{margin-bottom:0}
+.cubo h3{margin:0}
+.cubo>p,.cubo>:not(.ico):not(h3){grid-column:1/-1;margin-top:16px}
