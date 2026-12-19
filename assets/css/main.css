@@ -451,3 +451,8 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 .cabecera .logo .estrellas{position:absolute;left:0;top:0;width:120px;height:auto;aspect-ratio:700/324;overflow:visible;fill:#fff;pointer-events:none}
 .cabecera.solida .logo .estrellas{fill:#462C6C}
 @media(max-width:899px){.cabecera.abierta .logo .estrellas{fill:#462C6C}}
+/* Галочки: салатовый шарик, как у Vesícula Biliar на картинке с меридианами (проба) */
+.checks li::before,.f-individual .checks li::before,.f-vip .checks li::before{
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat,
+    radial-gradient(circle at 35% 30%,#E9EC6A 0,#B2B60A 45%,#7C8705 100%);
+  box-shadow:0 0 8px rgba(178,182,10,.45)}
