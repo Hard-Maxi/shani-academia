@@ -446,3 +446,8 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 .pie .redes .r-ig.encendido .ig-color,.pie .redes .r-ig.encendido::before{transition-duration:.28s}
 .pie .redes .r-ig svg:not(.ig-color){transition:opacity .48s}
 .pie .redes .r-ig:hover svg:not(.ig-color),.pie .redes .r-ig.encendido svg:not(.ig-color){opacity:0}
+/* Шапка: те же звёзды на орбите, цвета логотипа (белый на фото, тёмно-фиолетовый на светлой шапке) */
+.cabecera .logo{position:relative}
+.cabecera .logo .estrellas{position:absolute;left:0;top:0;width:120px;height:auto;aspect-ratio:700/324;overflow:visible;fill:#fff;pointer-events:none}
+.cabecera.solida .logo .estrellas{fill:#462C6C}
+@media(max-width:899px){.cabecera.abierta .logo .estrellas{fill:#462C6C}}
