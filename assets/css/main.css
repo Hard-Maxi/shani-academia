@@ -418,3 +418,22 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 .cubo .ico{margin-bottom:0}
 .cubo h3{margin:0}
 .cubo>p,.cubo>:not(.ico):not(h3){grid-column:1/-1;margin-top:16px}
+/* Подвал: звёзды на орбите логотипа */
+.pie .logo-orbita{position:relative;display:block;width:130px;flex:0 0 auto}
+.pie .logo-orbita img{width:100%;display:block}
+.pie .logo-orbita svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.55))}
+/* Подвал: соцсети по очереди вспыхивают своими цветами */
+.pie .redes a{transition:color .45s,border-color .45s,background .45s}
+.pie .redes a.encendido{transition-duration:.04s;background:rgba(255,255,255,.06)}
+.pie .redes .r-fb.encendido{color:#1877F2;border-color:#1877F2}
+.pie .redes .r-ig.encendido{color:#F25C9C;border-color:#F25C9C}
+.pie .redes .r-yt.encendido{color:#FF0033;border-color:#FF0033}
+.pie .redes .r-wa.encendido{color:#25D366;border-color:#25D366}
+/* Подвал на телефоне: логотип и соцсети в одну строку */
+@media(max-width:600px){
+  .pie .pie-top{flex-wrap:nowrap;gap:12px}
+  .pie .logo-orbita{width:clamp(96px,30vw,130px)}
+  .pie .redes{gap:clamp(5px,2vw,14px)}
+  .pie .redes a{width:clamp(34px,10.5vw,44px);height:clamp(34px,10.5vw,44px)}
+  .pie .redes svg{width:18px;height:18px}
+}

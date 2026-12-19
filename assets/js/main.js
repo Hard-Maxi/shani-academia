@@ -103,3 +103,26 @@ document.querySelectorAll('video.final-video').forEach(v => {
   const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ob.disconnect(); cargar(); } }, {rootMargin: '600px 0px'});
   ob.observe(v);
 });
+
+// Подвал: звёзды логотипа стоят на месте, если пользователь просит меньше движения
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.logo-orbita svg').forEach(s => { if (quieto && s.pauseAnimations) s.pauseAnimations(); });
+
+// Подвал: соцсети по очереди вспыхивают своими цветами, пока подвал на экране (это смена цвета, не движение)
+document.querySelectorAll('.pie .redes').forEach(redes => {
+  const iconos = [...redes.querySelectorAll('a')];
+  const PASO = 80;      // сколько горит каждая иконка, мс
+  const PAUSA = 3000;   // пауза между волнами, мс
+  let timer = null, visible = false;
+  const ola = () => {
+    iconos.forEach((a, i) => {
+      setTimeout(() => a.classList.add('encendido'), i * PASO);
+      setTimeout(() => a.classList.remove('encendido'), (i + 1) * PASO);
+    });
+    timer = setTimeout(() => { if (visible) ola(); else timer = null; }, iconos.length * PASO + PAUSA);
+  };
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible && !timer) ola();
+  }).observe(redes);
+});
