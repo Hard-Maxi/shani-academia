@@ -111,8 +111,8 @@ document.querySelectorAll('.logo-orbita svg').forEach(s => { if (quieto && s.pau
 // Подвал: соцсети по очереди вспыхивают своими цветами, пока подвал на экране (это смена цвета, не движение)
 document.querySelectorAll('.pie .redes').forEach(redes => {
   const iconos = [...redes.querySelectorAll('a')];
-  const PASO = 80;      // сколько горит каждая иконка, мс
-  const PAUSA = 3000;   // пауза между волнами, мс
+  const PASO = 700;     // сколько горит каждая иконка, мс
+  const PAUSA = 2500;   // пауза между волнами, мс
   let timer = null, visible = false;
   const ola = () => {
     iconos.forEach((a, i) => {
