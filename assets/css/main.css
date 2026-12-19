@@ -421,10 +421,10 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 /* Подвал: звёзды на орбите логотипа */
 .pie .logo-orbita{position:relative;display:block;width:130px;flex:0 0 auto}
 .pie .logo-orbita img{width:100%;display:block}
-.pie .logo-orbita svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.55))}
+.pie .logo-orbita svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:url(#estrella-fuego);filter:drop-shadow(0 0 4px rgba(242,119,43,.7))}
 /* Подвал: соцсети по очереди вспыхивают своими цветами */
-.pie .redes a{transition:color .6s,border-color .6s,background .6s}
-.pie .redes a.encendido{transition-duration:.35s;background:rgba(255,255,255,.06)}
+.pie .redes a{transition:color .48s,border-color .48s,background .48s}
+.pie .redes a.encendido{transition-duration:.28s;background:rgba(255,255,255,.06)}
 .pie .redes .r-fb.encendido{color:#1877F2;border-color:#1877F2}
 .pie .redes .r-yt.encendido{color:#FF0033;border-color:#FF0033}
 .pie .redes .r-wa.encendido{color:#25D366;border-color:#25D366}
@@ -438,11 +438,11 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 }
 /* Instagram: фирменный градиент — цветная иконка и кольцо проявляются поверх */
 .pie .redes .r-ig{position:relative}
-.pie .redes .r-ig .ig-color{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .6s}
+.pie .redes .r-ig .ig-color{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .48s}
 .pie .redes .r-ig::before{content:"";position:absolute;inset:-1px;border-radius:50%;padding:1.5px;background:linear-gradient(45deg,#FDF497,#FD5949 40%,#D6249F 65%,#285AEB);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .6s}
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .48s}
 .pie .redes .r-ig:hover,.pie .redes .r-ig.encendido{color:#CDB79B;border-color:transparent}
 .pie .redes .r-ig:hover .ig-color,.pie .redes .r-ig.encendido .ig-color,.pie .redes .r-ig:hover::before,.pie .redes .r-ig.encendido::before{opacity:1}
-.pie .redes .r-ig.encendido .ig-color,.pie .redes .r-ig.encendido::before{transition-duration:.35s}
-.pie .redes .r-ig svg:not(.ig-color){transition:opacity .6s}
+.pie .redes .r-ig.encendido .ig-color,.pie .redes .r-ig.encendido::before{transition-duration:.28s}
+.pie .redes .r-ig svg:not(.ig-color){transition:opacity .48s}
 .pie .redes .r-ig:hover svg:not(.ig-color),.pie .redes .r-ig.encendido svg:not(.ig-color){opacity:0}

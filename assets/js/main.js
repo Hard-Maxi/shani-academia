@@ -104,14 +104,10 @@ document.querySelectorAll('video.final-video').forEach(v => {
   ob.observe(v);
 });
 
-// Подвал: звёзды логотипа стоят на месте, если пользователь просит меньше движения
-const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('.logo-orbita svg').forEach(s => { if (quieto && s.pauseAnimations) s.pauseAnimations(); });
-
 // Подвал: соцсети по очереди вспыхивают своими цветами, пока подвал на экране (это смена цвета, не движение)
 document.querySelectorAll('.pie .redes').forEach(redes => {
   const iconos = [...redes.querySelectorAll('a')];
-  const PASO = 700;     // сколько горит каждая иконка, мс
+  const PASO = 560;     // сколько горит каждая иконка, мс
   const PAUSA = 2500;   // пауза между волнами, мс
   let timer = null, visible = false;
   const ola = () => {
