@@ -102,6 +102,15 @@ document.querySelectorAll('video.final-video').forEach(v => {
   if (!('IntersectionObserver' in window)) return cargar();
   const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ob.disconnect(); cargar(); } }, {rootMargin: '600px 0px'});
   ob.observe(v);
+  // Temporal: selector de video. El segundo se descarga solo al pulsar su botón
+  const sel = v.parentElement.querySelector('.video-selector');
+  if (sel) sel.addEventListener('click', e => {
+    const b = e.target.closest('button[data-vertical]');
+    if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    sel.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    Object.assign(v.dataset, b.dataset);
+    ob.disconnect(); cargar();
+  });
 });
 
 // Подвал: соцсети по очереди вспыхивают своими цветами, пока подвал на экране (это смена цвета, не движение)

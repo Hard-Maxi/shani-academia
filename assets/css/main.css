@@ -467,3 +467,8 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 .f-hero h1 .estirado{display:inline-block;transform:scaleY(2);transform-origin:left bottom}
 /* Final: el nombre de la academia siempre en dos líneas en el móvil */
 @media (max-width:480px){.final-academia{font-size:clamp(16px,5.4vw,24px)}}
+/* Temporal: selector de video en el bloque final */
+.video-selector{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.video-selector button{font:inherit;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid rgba(230,211,184,.55);background:rgba(28,19,14,.45);color:#F4E6D2;cursor:pointer}
+.video-selector button[aria-pressed="true"]{background:var(--m-ascua);border-color:var(--m-ascua);color:#fff}
+.video-pendiente{max-width:440px;margin:14px auto 40px;padding:14px 16px;font-size:14px;text-align:left;background:rgba(28,19,14,.55);color:#E6D3B8}
