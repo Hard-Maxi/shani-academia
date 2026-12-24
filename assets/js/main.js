@@ -116,7 +116,7 @@ document.querySelectorAll('video.final-video').forEach(v => {
 // Подвал: соцсети по очереди вспыхивают своими цветами, пока подвал на экране (это смена цвета, не движение)
 document.querySelectorAll('.pie .redes').forEach(redes => {
   const iconos = [...redes.querySelectorAll('a')];
-  const PASO = 560;     // сколько горит каждая иконка, мс
+  const PASO = 420;     // сколько горит каждая иконка, мс
   const PAUSA = 2500;   // пауза между волнами, мс
   let timer = null, visible = false;
   const ola = () => {
