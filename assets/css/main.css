@@ -472,3 +472,17 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 .video-selector button{font:inherit;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid rgba(230,211,184,.55);background:rgba(28,19,14,.45);color:#F4E6D2;cursor:pointer}
 .video-selector button[aria-pressed="true"]{background:var(--m-ascua);border-color:var(--m-ascua);color:#fff}
 .video-pendiente{max-width:440px;margin:14px auto 40px;padding:14px 16px;font-size:14px;text-align:left;background:rgba(28,19,14,.55);color:#E6D3B8}
+/* Final en pantallas verticales: el video cabe entero en una pantalla y queda fijo; primero se ve limpio y luego el texto sube por encima */
+@media (max-aspect-ratio:9999/10000){
+  .f-final{--alto:min(calc(100vh - 72px),177.8vw);--limpio:calc(var(--alto)*.74);overflow:clip;padding-top:0}
+  @supports (height:100svh){.f-final{--alto:min(calc(100svh - 72px),177.8vw)}}
+  .f-final>.final-video{position:sticky;inset:auto;top:72px;display:block;height:var(--alto);margin-bottom:calc(var(--alto)*-1);opacity:1;object-position:50% 50%}
+  .f-final::after{background:linear-gradient(rgba(20,10,5,0) calc(var(--limpio) - 60px),rgba(20,10,5,.68) calc(var(--limpio) + 90px))}
+  .f-final .video-selector{padding-top:16px}
+  .f-final .video-pendiente{margin:10px auto 0;padding:10px 14px;font-size:13px}
+  .f-final .wrap{padding-top:var(--limpio)}
+  .f-final .video-selector,.f-final .video-pendiente{position:absolute;left:24px;right:24px}
+  .f-final .video-selector{top:0}
+  .f-final .video-pendiente{top:62px}
+}
+@media (max-aspect-ratio:9999/10000){.f-final>.final-video{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}}
