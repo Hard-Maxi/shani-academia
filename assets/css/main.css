@@ -307,7 +307,11 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 .formato{display:grid;gap:32px;border-radius:28px;padding:clamp(28px,4vw,48px);margin-top:28px}
 .formato:first-of-type{margin-top:48px}
 @media(min-width:900px){.formato{grid-template-columns:7fr 5fr;gap:56px}}
-.formato h3{font-size:clamp(27px,3.2vw,36px);margin-bottom:14px}
+.formato h3{font-size:clamp(32px,4vw,46px);font-weight:600;line-height:1.04;margin-bottom:12px;text-wrap:balance}
+.formato-lema{font-family:var(--serif);font-size:clamp(20px,2.1vw,24px);line-height:1.25;margin-bottom:14px}
+.f-grupal h3{color:var(--m-cobre)}
+.f-online h3{color:var(--fuego)}
+.f-individual h3{color:var(--m-oro-claro)}
 .formato .acordeon{margin-top:10px}
 .formato .acordeon + .acordeon{margin-top:0}
 .formato-precio{display:flex;flex-direction:column;gap:14px;align-self:start}
@@ -320,7 +324,9 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 /* online: claro */
 .f-online{background:#FFF9F1;border:1px solid rgba(183,134,47,.3);box-shadow:0 24px 50px -30px rgba(58,44,34,.4)}
 /* individual: oscuro, colores de los meridianos */
-.f-individual{color:#F4E6D2;background:radial-gradient(ellipse 70% 80% at 100% 0%,rgba(175,91,23,.35),transparent 60%),linear-gradient(160deg,var(--m-brasa),var(--m-negro));border:1px solid rgba(219,178,91,.35)}
+.f-individual{color:#F4E6D2;border:2px solid transparent;
+  background:radial-gradient(ellipse 70% 80% at 100% 0%,rgba(175,91,23,.35),transparent 60%) padding-box,linear-gradient(160deg,var(--m-brasa),var(--m-negro)) padding-box,
+    linear-gradient(135deg,#FFC04A 0%,#F2952A 30%,#C46A1C 55%,#F2952A 78%,#FFC04A 100%) border-box}
 .f-individual .antetitulo,.f-individual .formato-precio .nombre{color:var(--m-oro-claro)}
 .f-individual .acordeon{border-color:rgba(219,178,91,.25)}
 .f-individual .ac-titulo{color:#fff}
@@ -381,7 +387,7 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 .fechas span{font-family:var(--cifras);font-size:14px;letter-spacing:.01em}
 
 /* VIP: Imperial Fire Mastery */
-.f-vip{color:#F4E6D2;background:radial-gradient(ellipse 60% 70% at 0% 0%,rgba(219,178,91,.18),transparent 60%),radial-gradient(ellipse 70% 80% at 100% 100%,rgba(175,91,23,.28),transparent 60%),linear-gradient(160deg,#1a0c05,#0c0502);border:1px solid rgba(219,178,91,.55);box-shadow:0 0 0 1px rgba(219,178,91,.12) inset,0 30px 60px -30px rgba(20,8,2,.7)}
+.f-vip{color:#F4E6D2;background:radial-gradient(ellipse 97% 113% at 0% 0%,rgba(219,178,91,.29),transparent 60%),radial-gradient(ellipse 113% 129% at 100% 100%,rgba(175,91,23,.45),transparent 60%),linear-gradient(160deg,#1a0c05,#0c0502);border:1px solid rgba(219,178,91,.55);box-shadow:0 0 0 1px rgba(219,178,91,.12) inset,0 30px 60px -30px rgba(20,8,2,.7)}
 .f-vip .antetitulo,.f-vip .formato-precio .nombre{color:var(--m-oro-claro)}
 .f-vip h3{color:var(--m-oro-claro);letter-spacing:.02em}
 .f-vip .acordeon{border-color:rgba(219,178,91,.22)}
@@ -483,3 +489,39 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 .f-final .wrap{padding-top:var(--limpio)}
 .f-final .video-selector{position:absolute;left:24px;right:24px}
 .f-final .video-selector{top:0;padding-top:16px}
+
+/* Nombres de los formatos: se encienden una vez al entrar en pantalla */
+.f-grupal{--c:#823C0D;--brasa:rgba(130,60,13,.28);--h1:#E8501A;--h2:#FFA51F}
+.f-online{--c:#D9461A;--brasa:rgba(58,44,34,.25);--h1:#F0701A;--h2:#FFB32E}
+.f-individual{--c:#DBB25B;--brasa:rgba(219,178,91,.25);--h1:#FF7A1F;--h2:#FFF0BF}
+.formato h3.apagado{color:transparent;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(100deg,var(--c) 0 38%,var(--h1) 44%,var(--h2) 50%,var(--h1) 55%,var(--brasa) 62% 100%);
+  background-size:300% 100%;background-position:100% 0;padding-bottom:.12em;margin-bottom:calc(12px - .12em)}
+.formato h3.enciende{animation:arder 1.2s cubic-bezier(.45,.1,.35,1) .25s both}
+@keyframes arder{0%{background-position:100% 0;filter:none}50%{filter:drop-shadow(0 0 12px rgba(255,120,30,.6))}100%{background-position:0 0;filter:none}}
+
+/* VIP: escena propia a todo el ancho */
+.vip-escena{position:relative;overflow:clip;color:#F4E6D2;padding:clamp(64px,9vw,120px) 0;
+  background:radial-gradient(ellipse 60% 420px at 50% 0,rgba(175,91,23,.42),transparent 75%),linear-gradient(180deg,#1C0D05,#0A0402)}
+.vip-cabeza{position:relative;text-align:center;max-width:760px;margin:0 auto}
+.vip-cabeza .antetitulo{color:var(--m-oro-claro)}
+.vip-cabeza>:not(canvas){position:relative;z-index:1}
+.vip-titulo{font-size:clamp(42px,5.6vw,68px);font-weight:600;line-height:1.04;letter-spacing:.01em;margin-bottom:16px;text-wrap:balance;color:#C99B45}
+/* brillo dorado que recorre las letras; .espera lo aplaza hasta que pasa la luz */
+@property --o1{syntax:"<color>";inherits:false;initial-value:#E9C878}
+@property --o2{syntax:"<color>";inherits:false;initial-value:#FFF6DA}
+.vip-titulo:not(.espera){color:transparent;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(105deg,#C99B45 0%,var(--o1) 22%,var(--o2) 30%,var(--o1) 38%,#C99B45 50%,var(--o1) 72%,var(--o2) 80%,var(--o1) 88%,#C99B45 100%);
+  background-size:200% 100%;animation:oro 6s linear -1.2s infinite,oro-entra 1.2s ease-out}
+.vip-titulo{padding-bottom:.12em}
+@keyframes oro{from{background-position:100% 0}to{background-position:-100% 0}}
+@keyframes oro-entra{from{--o1:#C99B45;--o2:#C99B45}}
+/* luz detrás de las letras (la dibuja main.js) */
+.vip-luz{position:absolute;pointer-events:none;z-index:2;mix-blend-mode:screen}
+.vip-luz + .vip-luz{mix-blend-mode:normal}
+.vip-escena .f-vip{margin-top:0;box-shadow:none}
+/* borde con luz: el degradado gira detrás de la tarjeta y asoma 2px (sin máscara, que era pesada) */
+.vip-borde{position:relative;overflow:hidden;isolation:isolate;border-radius:30px;padding:2px;margin-top:clamp(32px,4vw,52px)}
+.vip-borde::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:600px;height:600px;margin:-300px 0 0 -300px;will-change:transform;
+  background:conic-gradient(transparent 0 62%,rgba(217,70,26,.5) 72%,#FF8A2B 82%,#FFE9A8 89%,transparent 93%);animation:girar 7s linear infinite}
+@keyframes girar{from{transform:scale(6) rotate(0)}to{transform:scale(6) rotate(360deg)}}
