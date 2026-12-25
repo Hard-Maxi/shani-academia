@@ -141,17 +141,20 @@ document.querySelectorAll('.pie .redes').forEach(redes => {
   if (document.fonts) document.fonts.ready.then(fix);
 })();
 
-/* Nombres de los formatos: brasa que se enciende una vez */
+/* Nombres de los formatos: la brasa se enciende cada vez que el nombre entra en pantalla */
 (() => {
   const nombres = document.querySelectorAll('.formato h3');
   if (!nombres.length || !('IntersectionObserver' in window)) return;
   const ver = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    ver.unobserve(e.target);
-    e.target.classList.add('enciende');
-    e.target.addEventListener('animationend', () => e.target.classList.remove('apagado', 'enciende'), { once: true });
-  }), { threshold: .6 });
-  nombres.forEach(h => { h.classList.add('apagado'); ver.observe(h); });
+    const c = e.target.classList;
+    if (!e.isIntersecting) { c.remove('enciende'); c.add('apagado'); }      // salió del todo: lista para repetirse
+    else if (e.intersectionRatio >= .6 && c.contains('apagado')) c.add('enciende');
+  }), { threshold: [0, .6] });
+  nombres.forEach(h => {
+    h.classList.add('apagado');
+    h.addEventListener('animationend', () => h.classList.remove('apagado', 'enciende'));
+    ver.observe(h);
+  });
 })();
 
 /* VIP: la primera vez, un foco pasa por detrás del título; después queda el brillo dorado (CSS) */
