@@ -146,14 +146,15 @@ document.querySelectorAll('.pie .redes').forEach(redes => {
   const nombres = document.querySelectorAll('.formato h3');
   if (!nombres.length || !('IntersectionObserver' in window)) return;
   const ver = new IntersectionObserver(es => es.forEach(e => {
-    const c = e.target.classList;
-    if (!e.isIntersecting) { c.remove('enciende'); c.add('apagado'); }      // salió del todo: lista para repetirse
-    else if (e.intersectionRatio >= .6 && c.contains('apagado')) c.add('enciende');
-  }), { threshold: [0, .6] });
+    if (e.intersectionRatio >= .9 && e.target.classList.contains('apagado')) e.target.classList.add('enciende');
+  }), { threshold: .9, rootMargin: '-80px 0px -18% 0px' });      // ni bajo la cabecera ni en el borde inferior
+  const salir = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) { e.target.classList.remove('enciende'); e.target.classList.add('apagado'); }   // salió del todo: lista para repetirse
+  }));
   nombres.forEach(h => {
     h.classList.add('apagado');
     h.addEventListener('animationend', () => h.classList.remove('apagado', 'enciende'));
-    ver.observe(h);
+    ver.observe(h); salir.observe(h);
   });
 })();
 
@@ -194,17 +195,18 @@ document.querySelectorAll('.pie .redes').forEach(redes => {
     l.font = `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;
     l.fillStyle = '#fff';
     const sube = l.measureText('I').fontBoundingBoxAscent;
-    let izq = 1e9, der = 0;
+    let izq = 1e9, der = 0, ultima = 0;
     for (let i = 0; i < nodo.length; i++) {
       const s = nodo.data[i];
       if (!s.trim()) continue;
       rango.setStart(nodo, i); rango.setEnd(nodo, i + 1);
       const r = rango.getBoundingClientRect();
       l.fillText(s, r.left - bx, r.top - by + sube);
+      ultima = r.left + r.width / 2 - x0;
       izq = Math.min(izq, r.left - x0); der = Math.max(der, r.right - x0);
     }
     sombra.getContext('2d').drawImage(letras, (bx - x0) * R, (by - y0) * R, bw * R, bh * R);
-    caja = { dx: bx - x0, dy: by - y0, izq, der, alto: t.height, medio: aire + t.height / 2, linea: parseFloat(st.lineHeight) };
+    caja = { dx: bx - x0, dy: by - y0, izq, der, ultima, alto: t.height, medio: aire + t.height / 2, linea: parseFloat(st.lineHeight) };
   };
 
   const pintar = ahora => {
@@ -221,6 +223,7 @@ document.querySelectorAll('.pie .redes').forEach(redes => {
       const ancho = caja.der - caja.izq, borde = ancho * .16;
       const s = f * .7 + (f * f * (3 - 2 * f)) * .3;
       const x = caja.izq - borde + s * (ancho + borde * 2), y = caja.medio + caja.linea * .42;
+      if (x >= caja.ultima - ancho * .1) titulo.classList.add('con-estrella');
       // los rayos nacen más cerca del centro que el foco: así también barren de izquierda a derecha
       const centro = (caja.izq + caja.der) / 2, ox = centro + (x - centro) * .35;
       const fuerza = Math.min(1, Math.sin(Math.PI * f) * 1.7);

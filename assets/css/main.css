@@ -497,7 +497,7 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 .formato h3.apagado{color:transparent;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;
   background-image:linear-gradient(100deg,var(--c) 0 38%,var(--h1) 44%,var(--h2) 50%,var(--h1) 55%,var(--brasa) 62% 100%);
   background-size:300% 100%;background-position:100% 0;padding-bottom:.12em;margin-bottom:calc(12px - .12em)}
-.formato h3.enciende{animation:arder 2.4s cubic-bezier(.45,.1,.35,1) .25s both}
+.formato h3.enciende{animation:arder 2.8s cubic-bezier(.3,.2,.7,.8) .1s both}
 @keyframes arder{0%{background-position:100% 0;filter:none}50%{filter:drop-shadow(0 0 12px rgba(255,120,30,.6))}100%{background-position:0 0;filter:none}}
 
 /* VIP: escena propia a todo el ancho */
@@ -516,6 +516,14 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 .vip-titulo{padding-bottom:.12em}
 @keyframes oro{from{background-position:100% 0}to{background-position:-100% 0}}
 @keyframes oro-entra{from{--o1:#C99B45;--o2:#C99B45}}
+/* estrella en la punta de la última letra: nace grande, se posa y se apaga con la luz.
+   El giro va aparte y a velocidad constante; solo rotate/scale/opacity, que anima la GPU */
+.vip-estrella{position:absolute;width:.2em;height:.2em;margin:.33em 0 0 -.12em;overflow:visible;fill:#FFF9E8;opacity:0;pointer-events:none;
+  filter:drop-shadow(0 0 4px rgba(255,236,190,.95));will-change:rotate,scale,opacity}
+.con-estrella .vip-estrella{animation:estrella-gira 1.6s linear,estrella-talla 1.6s linear,estrella-brilla 1.6s linear}
+@keyframes estrella-gira{from{rotate:0deg}to{rotate:360deg}}
+@keyframes estrella-talla{0%{scale:0;animation-timing-function:ease-out}28%{scale:1;animation-timing-function:ease-in-out}65%,100%{scale:.735}}
+@keyframes estrella-brilla{0%{opacity:0}14%{opacity:1}50%{opacity:1;animation-timing-function:ease-in-out}100%{opacity:0}}
 /* luz detrás de las letras (la dibuja main.js) */
 .vip-luz{position:absolute;pointer-events:none;z-index:2;mix-blend-mode:screen}
 .vip-luz + .vip-luz{mix-blend-mode:normal}
