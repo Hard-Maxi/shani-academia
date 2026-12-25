@@ -265,10 +265,47 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 .ac-cuerpo{padding:0 0 22px}
 .ac-cuerpo .checks{gap:10px}
 .ac-titulo{font-weight:600;color:var(--tierra)}
-@media (prefers-reduced-motion:no-preference){
-  .acordeon[open] .ac-cuerpo{animation:abrir .35s ease}
-  @keyframes abrir{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-}
+/* apertura suave (main.js mueve la altura); el efecto del texto lo elige data-entra del bloque */
+.ac-marco{position:relative;display:flow-root}
+.ac-marco.mueve{clip-path:inset(-38px -12px 0 -12px);will-change:height}
+.acordeon summary::after{transition:transform .42s cubic-bezier(.3,.1,.2,1),background-color .3s ease}
+.acordeon.cerrando summary::after{transform:none}
+.acordeon .ac-cuerpo{transition:opacity .28s ease}
+.acordeon.cerrando .ac-cuerpo{opacity:0}
+@property --m{syntax:"<percentage>";inherits:false;initial-value:140%}
+/* cascada: los puntos entran uno tras otro; los párrafos se abren de arriba abajo */
+[data-entra="cascada"] .entra .paso{animation:paso .5s cubic-bezier(.2,.6,.3,1) calc(.08s + var(--i)*.085s) backwards}
+@keyframes paso{from{opacity:0;transform:translateX(-14px)}}
+[data-entra="cascada"] .entra p.paso{-webkit-mask-image:linear-gradient(#000 calc(var(--m) - 35%),transparent var(--m));mask-image:linear-gradient(#000 calc(var(--m) - 35%),transparent var(--m));
+  animation:paso-p .75s ease-out calc(.08s + var(--i)*.14s) backwards}
+@keyframes paso-p{from{--m:0%;transform:translateY(8px)}to{--m:135%;transform:none}}
+/* nitidez: el texto se enfoca */
+[data-entra="nitidez"] .entra .ac-cuerpo{animation:enfoca .93s cubic-bezier(.2,.5,.3,1) .05s backwards}
+@keyframes enfoca{from{opacity:0;filter:blur(12px)}55%{opacity:1}to{opacity:1;filter:blur(0)}}
+/* fuego: un rayo fino corre de izquierda a derecha y el texto aparece detrás */
+[data-entra="fuego"] .entra .ac-cuerpo{-webkit-mask-image:linear-gradient(100deg,#000 calc(var(--m) - 28%),transparent var(--m));mask-image:linear-gradient(100deg,#000 calc(var(--m) - 28%),transparent var(--m));
+  animation:tras-rayo 1s cubic-bezier(.4,.1,.4,1) .1s backwards}
+@keyframes tras-rayo{from{--m:0%}to{--m:128%}}
+.rayo{position:absolute;z-index:1;left:0;top:-35px;width:calc(100% + 24px);height:60px;overflow:visible;pointer-events:none;fill:none;stroke-linejoin:round;stroke-linecap:round;
+  --mr:linear-gradient(90deg,transparent var(--r),#000 calc(var(--r) + 20%));-webkit-mask-image:var(--mr);mask-image:var(--mr);
+  animation:rayo-fuga var(--fuga) linear .9s both}
+/* se disipa en el sentido de la marcha: el trazo se deshace desde la izquierda en velos cada vez más anchos, borrosos y transparentes */
+.ac-marco{--fuga:1.47s}
+@property --r{syntax:"<percentage>";inherits:false;initial-value:-25%}
+@keyframes rayo-fuga{from{--r:-25%}to{--r:148%}}
+.rayo.velo{--a:0%;--mr:linear-gradient(90deg,transparent calc(var(--r) - var(--a) - 28%),#000 calc(var(--r) - var(--a) + 4%),transparent calc(var(--r) - var(--a) + 24%));filter:blur(2.5px)}
+.rayo.velo path{animation:none;stroke-dasharray:none;stroke-width:3.5}
+.rayo.velo+.velo{--a:10%;filter:blur(4px);opacity:.75}
+.rayo.velo+.velo path{stroke-width:5}
+.rayo.velo+.velo+.velo{--a:20%;filter:blur(6px);opacity:.55}
+.rayo.velo+.velo+.velo path{stroke-width:7}
+.rayo path{stroke-dasharray:1000 1000;animation:rayo-corre .85s cubic-bezier(.4,.1,.4,1) both}
+.rayo .halo{stroke:rgba(255,120,30,.09);stroke-width:7}
+.rayo .halo+.halo{stroke:rgba(255,120,30,.2);stroke-width:3}
+.rayo .hilo{stroke-width:1.2}
+.rayo .punta{stroke:#FFE9A8;stroke-width:1.6;stroke-dasharray:70 2000;animation-name:rayo-punta}
+@keyframes rayo-corre{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+@keyframes rayo-punta{from{stroke-dashoffset:70}to{stroke-dashoffset:-1000}}
 
 /* Bloque 3: dos niveles */
 .niveles{display:grid;gap:20px;margin-top:44px}
@@ -402,9 +439,6 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
 .vip-lema{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,26px);color:var(--m-oro-claro);line-height:1.3}
 
 /* Bloque 2: selector temporal de foto (para que Ksenia elija) */
-.foto-selector{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.foto-selector button{font:inherit;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid rgba(175,91,23,.45);background:transparent;color:var(--tierra);cursor:pointer}
-.foto-selector button[aria-pressed="true"]{background:var(--m-ascua);border-color:var(--m-ascua);color:#fff}
 .foto-col .pendiente{margin-top:14px;font-size:14px;padding:14px 16px;max-width:440px}
 /* Final: video corto de fuego como fondo */
 .f-final>.final-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:.7}

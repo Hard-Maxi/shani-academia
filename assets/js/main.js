@@ -81,19 +81,6 @@ document.addEventListener('click', e => {
   if (a) e.preventDefault();
 });
 
-/* Temporal: selector de foto en el bloque 2 */
-document.querySelectorAll('.foto-selector').forEach(sel => {
-  const marco = sel.parentElement.querySelector('.foto');
-  const img = marco.querySelector('img');
-  sel.addEventListener('click', e => {
-    const b = e.target.closest('button[data-foto]');
-    if (!b) return;
-    sel.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    img.src = b.dataset.foto; img.alt = b.dataset.alt; img.width = b.dataset.w; img.height = b.dataset.h;
-    marco.style.aspectRatio = b.dataset.ar;
-  });
-});
-
 /* Video final: se carga solo cuando el bloque se acerca a la pantalla (no pesa en la carga inicial).
    Vertical en móvil, versión ancha (bordes difuminados) en pantallas horizontales. */
 document.querySelectorAll('video.final-video').forEach(v => {
@@ -279,5 +266,118 @@ document.querySelectorAll('.pie .redes').forEach(redes => {
       ver.disconnect(); vivo = true; pend = requestAnimationFrame(pintar);
     }, { threshold: 1, rootMargin: '-72px 0px -20% 0px' });
     ver.observe(titulo);
+  });
+})();
+
+/* Acordeones: apertura suave, un solo punto abierto por bloque y efecto según data-entra */
+(() => {
+  const acs = document.querySelectorAll('details.acordeon');
+  if (!acs.length || !Element.prototype.animate) return;
+  const vivos = new WeakMap();       // details -> animación de altura en curso
+  const marcoDe = d => d.querySelector('.ac-marco');
+
+  const mover = (d, hasta, ms, fin) => {
+    const m = marcoDe(d), desde = m.offsetHeight, previa = vivos.get(d);
+    if (previa) previa.cancel();
+    m.classList.add('mueve');
+    const a = m.animate([{ height: desde + 'px' }, { height: hasta + 'px' }], { duration: ms, easing: 'cubic-bezier(.3,.1,.2,1)', fill: 'both' });
+    vivos.set(d, a);
+    a.onfinish = () => { vivos.delete(d); if (fin) fin(); m.classList.remove('mueve'); a.cancel(); };
+  };
+
+  // rayo: una sola línea que avanza a la derecha y ondula de forma irregular; cada vez es distinta
+  const rayo = m => {
+    const w = m.offsetWidth, az = (a, b) => a + Math.random() * (b - a);
+    // nudos a distancias irregulares (tramos tendidos y otros empinados), unidos por una curva continua
+    const xs = [0], ys = [0], f1 = az(0, 6), f2 = az(0, 6), f3 = az(0, 6);
+    let lado = Math.random() < .5 ? 1 : -1;
+    while (xs.at(-1) < w - 16) {
+      const x = xs.at(-1) + (Math.random() < .4 ? az(11, 20) : az(26, 62));
+      lado = Math.random() < .82 ? -lado : lado;
+      xs.push(x); ys.push(lado * az(1, 5) + 2 * Math.sin(x / 85 + f1));
+    }
+    xs[xs.length - 1] = w; ys[ys.length - 1] = 0;
+    const pend = xs.map((x, i) => i && i < xs.length - 1 ? (ys[i + 1] - ys[i - 1]) / (xs[i + 1] - xs[i - 1]) : 0);
+    const alt = x => {
+      let i = 0; while (i < xs.length - 2 && x > xs[i + 1]) i++;
+      const h = xs[i + 1] - xs[i], t = (x - xs[i]) / h, t2 = t * t, t3 = t2 * t;
+      const y = (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * pend[i] + (3 * t2 - 2 * t3) * ys[i + 1] + (t3 - t2) * h * pend[i + 1];
+      // temblor finísimo que va y viene, para que no parezca una onda dibujada
+      const vivo = .5 + .5 * Math.sin(x / 47 + f2);
+      return 30 + y + vivo * (.55 * Math.sin(x / 2.9 + f3) + .4 * Math.sin(x / 1.9 + f1)) * Math.min(1, x / 20, (w - x) / 20);
+    };
+    const n = Math.max(8, Math.round(w / 3)), q = v => v.toFixed(1);
+    let d = 'M0 30';
+    for (let i = 1; i < n; i++) {
+      const a = i * w / n, b = (i + 1) * w / n;
+      d += `Q${q(a)} ${q(alt(a))} ${q((a + b) / 2)} ${q((alt(a) + alt(b)) / 2)}`;
+    }
+    d += `L${w} 30`;
+    m.insertAdjacentHTML('beforeend', `<svg class="rayo" aria-hidden="true"><defs><linearGradient id="rayo-c" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${w}" y2="0"><stop offset="0" stop-color="#D9461A" stop-opacity=".35"/><stop offset=".4" stop-color="#E8501A"/><stop offset=".85" stop-color="#FF9A2B"/><stop offset="1" stop-color="#FFE9A8"/></linearGradient></defs>`
+      + `<path class="halo" pathLength="1000" d="${d}"/><path class="halo" pathLength="1000" d="${d}"/><path class="hilo" pathLength="1000" stroke="url(#rayo-c)" d="${d}"/><path class="punta" pathLength="1000" d="${d}"/></svg>` + `<svg class="rayo velo" aria-hidden="true"><path stroke="url(#rayo-c)" d="${d}"/></svg>`.repeat(3));
+  };
+  const limpiar = m => { m.classList.remove('entra'); m.querySelectorAll('.rayo').forEach(r => r.remove()); };
+  const efecto = m => {
+    limpiar(m); void m.offsetWidth;
+    m.classList.add('entra');
+    if (m.closest('[data-entra="fuego"]')) {
+      document.querySelectorAll('.rayo').forEach(r => r.remove());
+      rayo(m);
+    }
+    // al terminar, el texto queda normal, sin máscaras
+    Promise.all(m.getAnimations({ subtree: true }).filter(a => a.animationName).map(a => a.finished)).then(() => limpiar(m), () => {});
+  };
+
+  const abrir = d => {
+    const m = marcoDe(d), nueva = !d.open;
+    d.classList.remove('cerrando');
+    m.firstElementChild.style.marginTop = '';
+    d.open = true;
+    const alto = m.offsetHeight && nueva ? m.offsetHeight : m.firstElementChild.offsetHeight;
+    if (nueva) m.style.height = '0px';
+    mover(d, alto, 420);
+    m.style.height = '';
+    efecto(m);
+  };
+  const cerrar = d => {
+    d.classList.add('cerrando');
+    mover(d, 0, 420, () => { d.open = false; d.classList.remove('cerrando'); d.querySelector('.ac-cuerpo').style.marginTop = ''; limpiar(marcoDe(d)); });
+  };
+
+  // al cerrarse el texto anterior, el título pulsado sube con él. Si fuera a esconderse bajo la cabecera,
+  // antes de empezar se recorta la parte del texto que ya no se ve: un solo ajuste de scroll, sin saltos
+  let ancla = 0;
+  const preparar = (s, previos) => {
+    const raiz = document.documentElement, TOPE = 92;
+    raiz.style.overflowAnchor = 'none';
+    clearTimeout(ancla); ancla = setTimeout(() => { raiz.style.overflowAnchor = ''; }, 700);
+    const y = s.getBoundingClientRect().top;
+    previos.forEach(o => {
+      const m = marcoDe(o), alto = m.offsetHeight;
+      m.style.height = '0px';
+      const falta = Math.min(alto, Math.ceil(TOPE - s.getBoundingClientRect().top));
+      m.style.height = '';
+      if (falta <= 0 || vivos.has(o)) return;
+      m.firstElementChild.style.marginTop = -falta + 'px';
+      const dif = s.getBoundingClientRect().top - y;
+      if (dif) scrollBy({ top: dif, behavior: 'instant' });
+    });
+  };
+
+  acs.forEach(d => {
+    const cuerpo = d.querySelector('.ac-cuerpo'), s = d.querySelector('summary');
+    if (!cuerpo || !s) return;
+    const marco = document.createElement('div');
+    marco.className = 'ac-marco'; cuerpo.before(marco); marco.append(cuerpo);
+    let i = 0;
+    [...cuerpo.children].forEach(n => (n.matches('ul,ol') ? [...n.children] : [n]).forEach(x => { x.classList.add('paso'); x.style.setProperty('--i', i++); }));
+    s.addEventListener('click', e => {
+      e.preventDefault();
+      if (d.open && !d.classList.contains('cerrando')) return cerrar(d);
+      const previos = [...d.parentElement.children].filter(o => o !== d && o.matches('details.acordeon[open]:not(.cerrando)'));
+      preparar(s, previos);
+      previos.forEach(cerrar);
+      abrir(d);
+    });
   });
 })();

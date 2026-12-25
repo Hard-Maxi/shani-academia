@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Merriweather:wght@300;400&family=Questrial&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="../assets/img/fuego-hero.webp" imagesrcset="../assets/img/fuego-hero.webp 1280w, ../assets/img/fuego-hero-1920.webp 1920w, ../assets/img/fuego-hero-2560.webp 2560w" imagesizes="100vw">
-<link rel="stylesheet" href="../assets/css/main.css?v=58">
+<link rel="stylesheet" href="../assets/css/main.css?v=66">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -108,14 +108,7 @@
 <section>
   <div class="wrap f-que">
     <div class="foto-col aparece">
-      <!-- Temporal: 3 fotos para que Ksenia elija. Al decidir, dejar solo la elegida y quitar el selector. -->
-      <div class="foto-selector" role="group" aria-label="Elegir foto">
-        <button type="button" aria-pressed="true" data-foto="../assets/img/fuego-foto-1.webp" data-ar="1/1" data-w="1400" data-h="1400" data-alt="Alumnos certificados de la Ceremonia Imperial del Fuego">Foto 1</button>
-        <button type="button" aria-pressed="false" data-foto="../assets/img/fuego-foto-2.webp" data-ar="1200/1738" data-w="1200" data-h="1738" data-alt="Ceremonia Imperial del Fuego sobre la camilla">Foto 2</button>
-        <button type="button" aria-pressed="false" data-foto="../assets/img/fuego-foto-3.webp" data-ar="3/4" data-w="1200" data-h="1600" data-alt="Ceremonia Imperial del Fuego grupal">Foto 3</button>
-      </div>
       <div class="foto" style="aspect-ratio:1/1"><img src="../assets/img/fuego-foto-1.webp" alt="Alumnos certificados de la Ceremonia Imperial del Fuego" width="1400" height="1400" loading="lazy"></div>
-      <div class="pendiente"><b>Выбор фото</b>Временный переключатель: Ксюша выбирает одно из 3 фото, остальные уберём.</div>
     </div>
     <div class="aparece">
       <h2>¿Qué es la Ceremonia Imperial del Fuego?</h2>
@@ -185,7 +178,7 @@
 <section>
   <div class="wrap aparece">
     <h2 class="centro">¿Para quién es esta formación?</h2>
-    <div class="paraquien">
+    <div class="paraquien" data-entra="nitidez">
       <details class="acordeon tarjeta-ac">
         <summary>Masajistas y terapeutas corporales</summary>
         <div class="ac-cuerpo">
@@ -266,7 +259,7 @@
 </section>
 
 <!-- Bloque 7. Formatos y tarifas -->
-<section class="f-formatos" id="formatos">
+<section class="f-formatos" id="formatos" data-entra="cascada">
   <div class="wrap">
     <h2 class="centro">Tres caminos para dominar la Ceremonia Imperial del Fuego</h2>
 
@@ -396,7 +389,7 @@
       <p>Es un programa privado de mentoría creado por Ksenia Nazarko, Maestra Internacional del Fuego y fundadora de Academia Internacional Holística SHANI.</p>
     </div>
     <div class="vip-borde aparece">
-    <article class="formato f-vip">
+    <article class="formato f-vip" data-entra="fuego">
       <div class="formato-intro">
         <details class="acordeon">
           <summary>Leer más</summary>
@@ -493,7 +486,7 @@
       <span class="antetitulo">Tu maestra</span>
       <h2>Ksenia Nazarko</h2>
       <p class="lead" style="max-width:none">Maestra Internacional del Fuego. Creadora del Método NeuroCorporal. Fundadora de Academia SHANI.</p>
-      <details class="acordeon">
+      <details class="acordeon" data-entra="nitidez">
         <summary>Leer más</summary>
         <div class="ac-cuerpo">
           <p>Mi camino en el trabajo corporal comenzó mucho antes de crear mis propias metodologías.</p>
@@ -540,7 +533,7 @@
 
 <!-- Bloque 10. FAQ -->
 <section>
-  <div class="wrap f-faq aparece">
+  <div class="wrap f-faq aparece" data-entra="nitidez">
     <h2 class="centro">Preguntas frecuentes</h2>
     <details class="acordeon">
       <summary>¿Necesito experiencia previa para aprender la Ceremonia Imperial del Fuego?</summary>
@@ -637,6 +630,6 @@
   </a>
 </div>
 
-<script src="../assets/js/main.js?v=25" defer></script>
+<script src="../assets/js/main.js?v=32" defer></script>
 </body>
 </html>
