@@ -520,9 +520,10 @@ h2.centro{margin-left:auto;margin-right:auto;max-width:22ch}
    El giro va aparte y a velocidad constante; solo rotate/scale/opacity, que anima la GPU */
 .vip-estrella{position:absolute;width:.2em;height:.2em;margin:.33em 0 0 -.12em;overflow:visible;fill:#FFF9E8;opacity:0;pointer-events:none;
   filter:drop-shadow(0 0 4px rgba(255,236,190,.95));will-change:rotate,scale,opacity}
+@media(max-width:599px){.vip-estrella{--posada:.7333;width:15px;height:15px;margin:calc(.43em - 7.5px) 0 0 calc(-.02em - 7.5px)}}
 .con-estrella .vip-estrella{animation:estrella-gira 1.6s linear,estrella-talla 1.6s linear,estrella-brilla 1.6s linear}
 @keyframes estrella-gira{from{rotate:0deg}to{rotate:360deg}}
-@keyframes estrella-talla{0%{scale:0;animation-timing-function:ease-out}28%{scale:1;animation-timing-function:ease-in-out}65%,100%{scale:.735}}
+@keyframes estrella-talla{0%{scale:0;animation-timing-function:ease-out}28%{scale:1;animation-timing-function:ease-in-out}65%,100%{scale:var(--posada,.735)}}
 @keyframes estrella-brilla{0%{opacity:0}14%{opacity:1}50%{opacity:1;animation-timing-function:ease-in-out}100%{opacity:0}}
 /* luz detrás de las letras (la dibuja main.js) */
 .vip-luz{position:absolute;pointer-events:none;z-index:2;mix-blend-mode:screen}
